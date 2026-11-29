@@ -1,0 +1,34 @@
+# Dependencias de Node.js
+node_modules/
+
+# Variables de entorno y secretos (NUNCA subir a GitHub)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Dumps o respaldos de base de datos con datos/contraseñas
+src/database/boutique_db.sql
+*.dump
+*.bak
+
+# PDF generado anteriormente con credenciales de ejemplo
+Boutique_System_Documentation.pdf
+
+# Archivos subidos por usuarios en runtime (mantener estructura)
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/1767809367672.png
+
+# Logs y archivos temporales
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

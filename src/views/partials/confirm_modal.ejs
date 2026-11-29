@@ -1,0 +1,157 @@
+<!--
+    Modal de confirmación reutilizable adaptado a estándares WCAG 2.1 / W3C.
+    Uso: agregar al <form> los atributos:
+      data-confirm-message="Texto principal"            (obligatorio)
+      data-confirm-title="Título"                       (opcional)
+      data-confirm-items="Punto 1|Punto 2|Punto 3"      (opcional, lista)
+      data-confirm-type="danger | warning | success"    (opcional, por defecto danger)
+      data-confirm-btn="Texto del botón de aceptar"     (opcional)
+      data-confirm-icon="bi-trash"                      (opcional, icono Bootstrap)
+-->
+<div class="bq-confirm-overlay" id="bq-confirm-overlay" aria-hidden="true">
+    <div class="bq-confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="bq-confirm-title" aria-describedby="bq-confirm-message" tabindex="-1">
+        <div class="bq-confirm-icon" id="bq-confirm-icon" aria-hidden="true"><i class="bi bi-exclamation-triangle-fill"></i></div>
+        <h5 class="bq-confirm-title" id="bq-confirm-title">¿Estás seguro?</h5>
+        <p class="bq-confirm-message" id="bq-confirm-message"></p>
+        <ul class="bq-confirm-items" id="bq-confirm-items"></ul>
+        <div class="bq-confirm-actions">
+            <button type="button" class="btn btn-outline-rose btn-sm" id="bq-confirm-cancel">
+                <i class="bi bi-x-lg me-1" aria-hidden="true"></i> Cancelar
+            </button>
+            <button type="button" class="btn btn-sm btn-rose-danger" id="bq-confirm-accept">
+                <i class="bi bi-check-lg me-1" aria-hidden="true"></i> <span id="bq-confirm-accept-text">Aceptar</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bq-confirm-overlay {
+        position: fixed; inset: 0; z-index: 2000;
+        background: rgba(46, 31, 41, 0.55); backdrop-filter: blur(3px);
+        display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .bq-confirm-overlay.show { display: flex; animation: bqFade .18s ease; }
+    .bq-confirm-box {
+        width: 100%; max-width: 400px; background: #fff; border-radius: 18px;
+        padding: 1.8rem 1.6rem 1.4rem; text-align: center;
+        border: 1px solid #EEE4E1; box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+        animation: bqPop .22s ease;
+        outline: none;
+    }
+    .bq-confirm-icon {
+        width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 1rem;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.6rem; color: #fff;
+        background: linear-gradient(135deg, var(--danger), #a34d5a);
+        box-shadow: 0 6px 18px rgba(192, 97, 111, 0.4);
+    }
+    .bq-confirm-icon.warning { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); box-shadow: 0 6px 18px rgba(201,132,122,0.4); }
+    .bq-confirm-icon.success { background: linear-gradient(135deg, var(--success), var(--success)); box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+    .bq-confirm-title { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--text-primary); margin-bottom: .4rem; }
+    .bq-confirm-message { font-family: 'Inter', sans-serif; font-size: .88rem; color: var(--text-muted); margin-bottom: .8rem; }
+    .bq-confirm-items {
+        list-style: none; padding: .7rem 1rem; margin: 0 0 1rem; text-align: left;
+        background: #F8EFF2; border-left: 4px solid var(--primary); border-radius: 10px;
+        font-size: .8rem; color: var(--text-primary);
+    }
+    .bq-confirm-items:empty { display: none; }
+    .bq-confirm-items li { padding: 2px 0; }
+    .bq-confirm-items li::before { content: '✦ '; color: var(--primary); }
+    .bq-confirm-actions { display: flex; gap: .6rem; justify-content: center; margin-top: .4rem; }
+    .bq-confirm-actions .btn { min-width: 120px; }
+    @keyframes bqFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes bqPop { from { transform: scale(.92) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const overlay = document.getElementById('bq-confirm-overlay');
+        if (!overlay) return;
+        const iconBox = document.getElementById('bq-confirm-icon');
+        const titleEl = document.getElementById('bq-confirm-title');
+        const msgEl = document.getElementById('bq-confirm-message');
+        const itemsEl = document.getElementById('bq-confirm-items');
+        const acceptBtn = document.getElementById('bq-confirm-accept');
+        const acceptTxt = document.getElementById('bq-confirm-accept-text');
+        const cancelBtn = document.getElementById('bq-confirm-cancel');
+        let pendingForm = null;
+        let lastFocusedElement = null;
+
+        const types = {
+            danger:  { icon: 'bi-exclamation-triangle-fill', btn: 'btn-rose-danger' },
+            warning: { icon: 'bi-eye-slash-fill',            btn: 'btn-mauve' },
+            success: { icon: 'bi-check-circle-fill',         btn: 'btn-green' }
+        };
+
+        function close() {
+            overlay.classList.remove('show');
+            overlay.setAttribute('aria-hidden', 'true');
+            pendingForm = null;
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+            lastFocusedElement = null;
+        }
+
+        document.addEventListener('submit', (e) => {
+            const form = e.target;
+            if (!form.dataset || !form.dataset.confirmMessage) return;
+            e.preventDefault();
+            pendingForm = form;
+            lastFocusedElement = document.activeElement;
+
+            const type = types[form.dataset.confirmType] ? form.dataset.confirmType : 'danger';
+            iconBox.className = 'bq-confirm-icon ' + type;
+            iconBox.innerHTML = '<i class="bi ' + (form.dataset.confirmIcon || types[type].icon) + '" aria-hidden="true"></i>';
+            titleEl.textContent = form.dataset.confirmTitle || '¿Estás seguro?';
+            msgEl.textContent = form.dataset.confirmMessage;
+            itemsEl.innerHTML = '';
+            (form.dataset.confirmItems || '').split('|').filter(Boolean).forEach(t => {
+                const li = document.createElement('li');
+                li.textContent = t;
+                itemsEl.appendChild(li);
+            });
+            acceptBtn.className = 'btn btn-sm ' + types[type].btn;
+            acceptTxt.textContent = form.dataset.confirmBtn || 'Aceptar';
+
+            overlay.classList.add('show');
+            overlay.setAttribute('aria-hidden', 'false');
+            cancelBtn.focus();
+        }, true);
+
+        // Control de teclado accesible: Focus trap y tecla Escape
+        overlay.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                close();
+                return;
+            }
+            if (e.key === 'Tab') {
+                const focusables = [cancelBtn, acceptBtn];
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+
+                if (e.shiftKey) {
+                    if (document.activeElement === first) {
+                        e.preventDefault();
+                        last.focus();
+                    }
+                } else {
+                    if (document.activeElement === last) {
+                        e.preventDefault();
+                        first.focus();
+                    }
+                }
+            }
+        });
+
+        acceptBtn.addEventListener('click', () => {
+            const form = pendingForm;
+            close();
+            if (form) form.submit();
+        });
+        cancelBtn.addEventListener('click', close);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+    });
+</script>

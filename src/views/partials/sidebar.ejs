@@ -1,0 +1,101 @@
+<aside class="sidebar-main shadow-lg" aria-label="Barra lateral">
+    <!-- BRANDING -->
+    <div class="sidebar-brand">
+        <div class="d-flex align-items-center gap-2">
+            <div style="width:32px; height:32px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;" aria-hidden="true">
+                <i class="bi bi-bag-heart-fill" style="color:white; font-size:14px;"></i>
+            </div>
+            <div>
+                <p class="sidebar-brand-title mb-0">Boutique</p>
+                <p class="sidebar-brand-subtitle mb-0">Gestión de Tienda</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="sidebar-profile">
+        <div class="sidebar-avatar" aria-hidden="true">
+            <i class="bi bi-person-fill"></i>
+        </div>
+        <h5><%= typeof user !== 'undefined' ? user : 'Administrador' %></h5>
+        <p class="sidebar-profile-role mb-0">Panel de Control</p>
+    </div>
+    
+    <nav class="sidebar-nav-container" aria-label="Navegación principal del sistema">
+        <p class="sidebar-section-label" id="nav-label-principal">Principal</p>
+        <ul class="nav flex-column nav-main mb-2" id="sidebar-menu" aria-labelledby="nav-label-principal">
+            <li class="nav-item">
+                <a class="nav-link" href="/" data-path="dashboard">
+                    <div class="nav-link-inner"><i class="bi bi-house-door-fill icon-left" aria-hidden="true"></i> Dashboard</div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/ventas" data-path="ventas">
+                    <div class="nav-link-inner"><i class="bi bi-bag-check-fill icon-left" aria-hidden="true"></i> Ventas</div>
+                    <span class="dot" style="background-color: var(--primary);" aria-hidden="true"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/gastos" data-path="gastos">
+                    <div class="nav-link-inner"><i class="bi bi-receipt icon-left" aria-hidden="true"></i> Gastos</div>
+                    <span class="dot" style="background-color: var(--secondary);" aria-hidden="true"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/productos" data-path="productos">
+                    <div class="nav-link-inner"><i class="bi bi-grid-3x3-gap-fill icon-left" aria-hidden="true"></i> Inventario</div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/clientes" data-path="clientes">
+                    <div class="nav-link-inner"><i class="bi bi-people-fill icon-left" aria-hidden="true"></i> Clientes</div>
+                </a>
+            </li>
+            <% if (typeof userRol !== 'undefined' && userRol === 'admin') { %>
+                <p class="sidebar-section-label mt-2" id="nav-label-admin">Administración</p>
+                <li class="nav-item"><a class="nav-link" href="/categorias" data-path="categorias"><div class="nav-link-inner"><i class="bi bi-tags-fill icon-left" aria-hidden="true"></i> Categorías</div></a></li>
+                <li class="nav-item"><a class="nav-link" href="/proveedores" data-path="proveedores"><div class="nav-link-inner"><i class="bi bi-truck icon-left" aria-hidden="true"></i> Proveedores</div></a></li>
+                <li class="nav-item"><a class="nav-link" href="/compras" data-path="compras"><div class="nav-link-inner"><i class="bi bi-box-arrow-in-down-right icon-left" aria-hidden="true"></i> Compras</div></a></li>
+                <li class="nav-item"><a class="nav-link" href="/reportes" data-path="reportes"><div class="nav-link-inner"><i class="bi bi-bar-chart-line-fill icon-left" aria-hidden="true"></i> Reportes</div></a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/configuracion" data-path="configuracion">
+                        <div class="nav-link-inner"><i class="bi bi-gear-fill icon-left" aria-hidden="true"></i> Settings</div>
+                        <span class="dot" style="background-color: rgba(158,138,150, 0.5);" aria-hidden="true"></span>
+                    </a>
+                </li>
+            <% } %>
+        </ul>
+    </nav>
+
+    <!-- FOOTER DEL SIDEBAR -->
+    <div style="padding: 1rem 1.5rem; border-top: 1px solid rgba(255,255,255,0.06);" aria-hidden="true">
+        <small style="color: var(--sidebar-muted); font-size: 0.62rem; letter-spacing: 1px; text-transform: uppercase;">✦ Boutique System v1.0</small>
+    </div>
+</aside>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const path = window.location.pathname;
+        const links = document.querySelectorAll('#sidebar-menu .nav-link');
+        let matched = false;
+        
+        links.forEach(link => {
+            const dataPath = link.getAttribute('data-path');
+            if (dataPath !== 'dashboard' && path.startsWith('/' + dataPath)) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+                matched = true;
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+        
+        if (!matched && (path === '/' || path === '/index')) {
+            const dashboardLink = document.querySelector('#sidebar-menu .nav-link[data-path="dashboard"]');
+            if(dashboardLink) {
+                dashboardLink.classList.add('active');
+                dashboardLink.setAttribute('aria-current', 'page');
+            }
+        }
+    });
+</script>

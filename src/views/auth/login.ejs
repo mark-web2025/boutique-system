@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | Boutique System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            background-color: #F8EFF2;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ─── PANTALLA COMPLETA LOGIN (EDGE-TO-EDGE) ─── */
+        .login-fullscreen-wrapper {
+            display: flex;
+            width: 100vw;
+            min-height: 100vh;
+            background-color: #F8EFF2;
+        }
+
+        /* ─── COLUMNA IZQUIERDA: FORMULARIO EN ROSA BAJO BOUTIQUE CENTRADO ─── */
+        .login-form-col {
+            flex: 1 1 50%;
+            min-height: 100vh;
+            background-color: #F8EFF2;
+            padding: 2.2rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-form-inner {
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.6rem;
+        }
+        .brand-logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-logo-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #C9847A 0%, #9B7FA6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 1.35rem;
+            box-shadow: 0 6px 18px rgba(201, 132, 122, 0.35);
+        }
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2E1F29;
+            letter-spacing: 0.5px;
+        }
+        .brand-pos-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: rgba(201, 132, 122, 0.16);
+            color: #8A4D46;
+            border: 1px solid rgba(201, 132, 122, 0.28);
+        }
+
+        .login-heading-wrap {
+            margin-bottom: 1.1rem;
+        }
+        .login-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2E1F29;
+            margin-bottom: 0.35rem;
+            line-height: 1.15;
+        }
+        .login-subheadline {
+            font-size: 0.88rem;
+            color: #7E6C77;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        /* Píldoras de funcionalidades clave de la boutique */
+        .login-pills-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .boutique-mini-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #FFFFFF;
+            border: 1px solid #EEDCD9;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #8A4D46;
+            box-shadow: 0 2px 6px rgba(46, 31, 41, 0.03);
+        }
+        .boutique-mini-pill i {
+            color: #C9847A;
+            font-size: 0.8rem;
+        }
+
+        /* Formulario de login */
+        .login-field-group {
+            margin-bottom: 1.15rem;
+        }
+        .login-field-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #5A4753;
+            margin-bottom: 6px;
+        }
+        .login-field-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .login-field-input {
+            width: 100%;
+            height: 48px;
+            background: #FFFFFF;
+            border: 1.5px solid #EEDCD9;
+            border-radius: 12px;
+            padding: 0 1rem 0 2.75rem;
+            font-size: 0.92rem;
+            font-family: 'Inter', sans-serif;
+            color: #2E1F29;
+            outline: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 8px rgba(46, 31, 41, 0.02);
+        }
+        .login-field-input:focus {
+            border-color: #C9847A;
+            box-shadow: 0 0 0 0.2rem rgba(201, 132, 122, 0.22);
+            background: #FFFFFF;
+        }
+        .field-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #C9847A;
+            font-size: 1.05rem;
+            pointer-events: none;
+        }
+
+        /* Botón de acceso boutique */
+        .btn-login-lux {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, #C9847A 0%, #A86058 100%);
+            border: none;
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(201, 132, 122, 0.4);
+            transition: all 0.25s ease;
+            margin-top: 0.5rem;
+        }
+        .btn-login-lux:hover {
+            background: linear-gradient(135deg, #A86058 0%, #8A4D46 100%);
+            box-shadow: 0 8px 24px rgba(201, 132, 122, 0.55);
+            transform: translateY(-1px);
+        }
+        .btn-login-lux:active {
+            transform: translateY(0);
+        }
+
+        /* Divisor y Métodos de Pago integrados */
+        .login-pay-divider {
+            position: relative;
+            text-align: center;
+            margin: 1.8rem 0 1.2rem;
+        }
+        .login-pay-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #EEDCD9;
+        }
+        .login-pay-divider span {
+            position: relative;
+            background-color: #F8EFF2;
+            padding: 0 12px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #9E8A96;
+        }
+
+        .login-pay-methods {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .pay-method-badge {
+            flex: 1;
+            padding: 9px 8px;
+            border-radius: 12px;
+            background: #FFFFFF;
+            border: 1px solid #EEDCD9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #3D2030;
+            box-shadow: 0 2px 6px rgba(46, 31, 41, 0.03);
+            transition: all 0.2s ease;
+        }
+        .pay-method-badge:hover {
+            transform: translateY(-2px);
+            border-color: #C9847A;
+            box-shadow: 0 4px 12px rgba(201, 132, 122, 0.2);
+        }
+        .pay-method-badge i {
+            font-size: 1rem;
+        }
+        .pay-method-badge.cash-badge i { color: #6BAB8E; }
+        .pay-method-badge.yape-badge i { color: #7B2CBF; }
+        .pay-method-badge.card-badge i { color: #3A86FF; }
+
+        /* Pie del formulario (alineado con los extremos del botón) */
+        .login-col-footer {
+            margin-top: 1.8rem;
+            font-size: 0.8rem;
+            color: #9E8A96;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        /* ─── COLUMNA DERECHA: SECCIÓN EN ROSA BAJO CON SHOWCASE ─── */
+        .login-showcase-col {
+            flex: 1 1 50%;
+            min-height: 100vh;
+            background-color: #F8EFF2;
+            padding: 1.5rem;
+            display: flex;
+            align-items: stretch;
+        }
+        .showcase-inner-card {
+            width: 100%;
+            height: calc(100vh - 3rem);
+            border-radius: 28px;
+            background: url('/img/login-bg.jpg') center / cover no-repeat;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3rem 2.8rem;
+            box-shadow: 0 15px 45px rgba(46, 31, 41, 0.12);
+        }
+        .showcase-inner-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(46, 31, 41, 0.15) 0%, rgba(46, 31, 41, 0.55) 55%, rgba(46, 31, 41, 0.92) 100%);
+            pointer-events: none;
+        }
+
+        .showcase-top-header {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .showcase-top-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(8px);
+        }
+
+        .showcase-content {
+            position: relative;
+            z-index: 2;
+        }
+        .showcase-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            margin-bottom: 0.85rem;
+            backdrop-filter: blur(8px);
+        }
+        .showcase-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.35;
+            margin-bottom: 0.55rem;
+        }
+        .showcase-desc {
+            font-size: 0.86rem;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .showcase-highlights {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 1.1rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .showcase-highlight-item {
+            font-size: 0.76rem;
+            color: rgba(255, 255, 255, 0.95);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+        .showcase-highlight-item i {
+            color: #F0C4BE;
+            font-size: 0.85rem;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 991px) {
+            .login-showcase-col {
+                display: none;
+            }
+            .login-form-col {
+                flex: 1 1 100%;
+                width: 100%;
+                padding: 3rem 1.8rem;
+            }
+            .login-form-inner {
+                max-width: 100%;
+            }
+            .login-headline {
+                font-size: 1.85rem;
+            }
+            .login-pay-methods {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA COMPLETA LOGIN (OPCIÓN 1 ENRIQUECIDA) -->
+    <div class="login-fullscreen-wrapper" role="main">
+        
+        <!-- Columna de formulario (Centrado en el lado izquierdo con fondo Rosa Bajo #F8EFF2) -->
+        <div class="login-form-col">
+            <div class="login-form-inner">
+                <!-- Logotipo / Marca -->
+                <div class="brand-header">
+                    <div class="brand-logo-group">
+                        <div class="brand-logo-badge" aria-hidden="true">
+                            <i class="bi bi-bag-heart-fill"></i>
+                        </div>
+                        <span class="brand-name">Boutique System</span>
+                    </div>
+                    <span class="brand-pos-tag"><i class="bi bi-stars me-1" aria-hidden="true"></i>POS 2026</span>
+                </div>
+
+                <!-- Encabezado de bienvenida -->
+                <div class="login-heading-wrap">
+                    <h1 class="login-headline">Bienvenido</h1>
+                    <p class="login-subheadline">Ingresa tus credenciales para administrar inventario, ventas y clientes con control total.</p>
+                </div>
+
+                <!-- Píldoras de valor boutique que llenan el espacio -->
+                <div class="login-pills-row" aria-label="Características destacadas del sistema">
+                    <span class="boutique-mini-pill"><i class="bi bi-tag-fill" aria-hidden="true"></i> Talla &amp; Color</span>
+                    <span class="boutique-mini-pill"><i class="bi bi-upc-scan" aria-hidden="true"></i> Barcode POS</span>
+                    <span class="boutique-mini-pill"><i class="bi bi-box-seam-fill" aria-hidden="true"></i> Control de Stock</span>
+                </div>
+
+                <!-- Mensaje de error si existe -->
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div class="alert d-flex align-items-center mb-4" role="alert" aria-live="assertive"
+                         style="background-color: rgba(192, 97, 111, 0.12); border: 1px solid rgba(192, 97, 111, 0.3); border-left: 4px solid #C0616F; border-radius: 12px; color: #8A303D; font-size: 0.85rem; padding: 0.75rem 1rem;">
+                        <i class="bi bi-exclamation-triangle-fill me-2 fs-6" aria-hidden="true"></i>
+                        <div><%= error %></div>
+                    </div>
+                <% } %>
+
+                <!-- Formulario de acceso -->
+                <form action="/login" method="POST">
+                    <div class="login-field-group">
+                        <label for="login_user" class="login-field-label">Usuario / Email</label>
+                        <div class="login-field-wrap">
+                            <input type="text" id="login_user" name="usuario" class="login-field-input" placeholder="Ingresa tu correo o usuario" autocomplete="username" required autofocus>
+                            <i class="bi bi-person-fill field-icon" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <div class="login-field-group mb-4">
+                        <label for="login_pass" class="login-field-label">Contraseña</label>
+                        <div class="login-field-wrap">
+                            <input type="password" id="login_pass" name="password" class="login-field-input" placeholder="••••••••" autocomplete="current-password" required>
+                            <i class="bi bi-lock-fill field-icon" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-login-lux" aria-label="Ingresar al Sistema Boutique">
+                        <span>Ingresar al Sistema</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </form>
+
+                <!-- Franja de Métodos de Pago de la Boutique -->
+                <div class="login-pay-divider" aria-hidden="true">
+                    <span>Métodos de Pago Integrados</span>
+                </div>
+                <div class="login-pay-methods" aria-label="Métodos de pago admitidos">
+                    <div class="pay-method-badge cash-badge">
+                        <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                        <span>Efectivo</span>
+                    </div>
+                    <div class="pay-method-badge yape-badge">
+                        <i class="bi bi-phone-fill" aria-hidden="true"></i>
+                        <span>Yape / Plin</span>
+                    </div>
+                    <div class="pay-method-badge card-badge">
+                        <i class="bi bi-credit-card-2-front-fill" aria-hidden="true"></i>
+                        <span>Tarjetas</span>
+                    </div>
+                </div>
+
+                <!-- Pie de formulario (Alineado con los extremos del botón) -->
+                <div class="login-col-footer">
+                    <span>Boutique System &copy; 2026</span>
+                    <span>v2.0 Professional</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna de imagen / showcase (Rosa Bajo #F8EFF2 con tarjeta interior) -->
+        <div class="login-showcase-col" aria-hidden="true">
+            <div class="showcase-inner-card">
+                <!-- Encabezado superior del showcase -->
+                <div class="showcase-top-header">
+                    <span class="showcase-top-badge">
+                        <i class="bi bi-gem"></i> Boutique Management
+                    </span>
+                </div>
+
+                <!-- Contenido inferior del showcase -->
+                <div class="showcase-content">
+                    <span class="showcase-pill">
+                        <i class="bi bi-stars"></i> Gestión de Moda &amp; POS
+                    </span>
+                    <h3 class="showcase-title">Control integral de inventario, ventas en tiempo real y elegancia en cada detalle.</h3>
+                    <p class="showcase-desc">Plataforma web diseñada para optimizar los procesos de boutique con rapidez y estilo exclusivo.</p>
+                    
+                    <div class="showcase-highlights">
+                        <span class="showcase-highlight-item"><i class="bi bi-check-circle-fill"></i> Arqueo de Caja Diario</span>
+                        <span class="showcase-highlight-item"><i class="bi bi-check-circle-fill"></i> Facturación &amp; Boleta</span>
+                        <span class="showcase-highlight-item"><i class="bi bi-check-circle-fill"></i> Reportes en Tiempo Real</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

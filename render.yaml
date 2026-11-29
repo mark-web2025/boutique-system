@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: boutique-system
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: APP_LOCALE
+        value: es-PE
+      - key: APP_TIMEZONE
+        value: America/Lima
+      - key: APP_CURRENCY
+        value: PEN
