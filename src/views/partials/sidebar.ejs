@@ -14,11 +14,33 @@
 
     <!-- PERFIL -->
     <div class="sidebar-profile">
-        <div class="sidebar-avatar" aria-hidden="true">
-            <i class="bi bi-person-fill"></i>
+        <button type="button" class="sidebar-profile-trigger" id="btn-sidebar-profile" aria-haspopup="true" aria-expanded="false" aria-controls="sidebar-profile-dropdown">
+            <div class="sidebar-avatar" aria-hidden="true">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <h5>
+                <%= typeof user !== 'undefined' && user ? user : 'Administrador' %>
+                <i class="bi bi-chevron-down sidebar-profile-caret" aria-hidden="true"></i>
+            </h5>
+            <p class="sidebar-profile-role mb-0">Panel de Control</p>
+        </button>
+        <div class="sidebar-profile-dropdown" id="sidebar-profile-dropdown" role="menu" aria-label="Opciones de perfil">
+            <a href="/perfil" class="sidebar-profile-action" role="menuitem">
+                <i class="bi bi-person-gear" aria-hidden="true"></i> Mi Perfil
+            </a>
+            <% if (locals.cajaAbierta) { %>
+                <a href="/caja/cierre" class="sidebar-profile-action" role="menuitem">
+                    <i class="bi bi-lock-fill" aria-hidden="true"></i> Cerrar Caja
+                </a>
+            <% } else { %>
+                <a href="/caja/apertura" class="sidebar-profile-action" role="menuitem">
+                    <i class="bi bi-wallet2" aria-hidden="true"></i> Abrir Caja
+                </a>
+            <% } %>
+            <a href="/logout" class="sidebar-profile-action logout-action" role="menuitem">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar Sesión
+            </a>
         </div>
-        <h5><%= typeof user !== 'undefined' ? user : 'Administrador' %></h5>
-        <p class="sidebar-profile-role mb-0">Panel de Control</p>
     </div>
     
     <nav class="sidebar-nav-container" aria-label="Navegación principal del sistema">
@@ -96,6 +118,22 @@
                 dashboardLink.classList.add('active');
                 dashboardLink.setAttribute('aria-current', 'page');
             }
+        }
+
+        const btnSidebarProfile = document.getElementById('btn-sidebar-profile');
+        const menuSidebarProfile = document.getElementById('sidebar-profile-dropdown');
+        if (btnSidebarProfile && menuSidebarProfile) {
+            btnSidebarProfile.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = menuSidebarProfile.classList.toggle('show');
+                btnSidebarProfile.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+            document.addEventListener('click', (e) => {
+                if (!menuSidebarProfile.contains(e.target) && !btnSidebarProfile.contains(e.target)) {
+                    menuSidebarProfile.classList.remove('show');
+                    btnSidebarProfile.setAttribute('aria-expanded', 'false');
+                }
+            });
         }
     });
 </script>

@@ -231,6 +231,76 @@ h1, h2, h3, h4, h5, .display-title {
     margin-top: 3px;
 }
 
+.sidebar-profile-trigger {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0.25rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar-profile-trigger:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-profile-caret {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 0.7rem;
+    color: var(--primary-light);
+    transition: transform 0.2s ease;
+}
+
+.sidebar-profile-trigger[aria-expanded="true"] .sidebar-profile-caret {
+    transform: rotate(180deg);
+}
+
+.sidebar-profile-dropdown {
+    display: none;
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 132, 122, 0.2);
+    text-align: left;
+}
+
+.sidebar-profile-dropdown.show {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.sidebar-profile-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar-profile-action:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.sidebar-profile-action.logout-action {
+    color: #F4A6B1;
+    background-color: rgba(192, 97, 111, 0.16);
+}
+
+.sidebar-profile-action.logout-action:hover {
+    background-color: rgba(192, 97, 111, 0.28);
+    color: #fff;
+}
+
 /* =====================================================
    7. SIDEBAR — NAVEGACIÓN
    ===================================================== */
@@ -817,21 +887,22 @@ h1, h2, h3, h4, h5, .display-title {
         position: fixed;
         top: 0; left: 0; right: 0;
         width: 100%;
-        padding: 0.8rem 1rem;
+        padding: 0.65rem 0.75rem;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px;
         z-index: 1000;
         box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     }
 
     /* Ajuste de barra de búsqueda en móvil */
     .search-bar { 
-        width: 100%;
-        flex-grow: 1;
-        margin: 0 10px;
-        padding: 0.4rem 1rem;
+        width: auto;
+        min-width: 0;
+        flex: 1 1 auto;
+        margin: 0;
+        padding: 0.4rem 0.75rem;
     }
 
     /* Mostrar botón hamburguesa solo en móvil */
@@ -841,21 +912,41 @@ h1, h2, h3, h4, h5, .display-title {
         justify-content: center;
         width: 40px;
         height: 40px;
+        padding: 0;
         border-radius: 8px;
         background: transparent;
         border: 1px solid var(--primary-light);
         color: var(--primary);
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         flex-shrink: 0;
     }
     .mobile-menu-toggle:active {
         background: var(--bg-blush);
     }
 
-    /* Ocultar botones de cerrar caja/salir en header si queda poco espacio
-       (preferir ponerlos en en sidebar o menú desplegable) */
+    /* Mantener visibles el botón de caja y el menú de perfil en móvil */
     .header-actions {
-        display: none !important;
+        display: flex !important;
+        align-items: center;
+        gap: 8px !important;
+        flex-shrink: 0;
+    }
+
+    .header-actions .header-cash-btn {
+        padding: 0.35rem 0.65rem !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .header-actions .sidebar-avatar.header-profile-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .header-profile-dropdown {
+        right: 0;
+        z-index: 1060;
     }
     
     /* Ajustes generales a tablas y grids para celular */

@@ -725,7 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnProfile.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
         document.addEventListener('click', (e) => {
-            if (!menuProfile.contains(e.target)) {
+            if (!menuProfile.contains(e.target) && !btnProfile.contains(e.target)) {
                 menuProfile.classList.remove('show');
                 btnProfile.setAttribute('aria-expanded', 'false');
             }
