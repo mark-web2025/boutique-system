@@ -35,7 +35,6 @@ const supplierRoutes = require('./src/routes/suppliers');
 const purchaseRoutes = require('./src/routes/purchases');
 const kardexRoutes = require('./src/routes/kardex');
 const reportRoutes = require('./src/routes/reports');
-const profileRoutes = require('./src/routes/profile'); // <--- 1. IMPORTAR RUTA PERFIL
 
 // Settings
 app.set('port', process.env.PORT || 3000);
@@ -146,7 +145,6 @@ app.use('/proveedores', isAuthenticated, supplierRoutes);
 app.use('/compras', isAuthenticated, purchaseRoutes);
 app.use('/kardex', isAuthenticated, kardexRoutes);
 app.use('/reportes', isAuthenticated, reportRoutes);
-app.use('/perfil', isAuthenticated, profileRoutes); // <--- 2. USAR RUTA PERFIL
 
 // Iniciar Servidor
 app.listen(app.get('port'), () => {

@@ -25,18 +25,6 @@
             <p class="sidebar-profile-role mb-0">Panel de Control</p>
         </button>
         <div class="sidebar-profile-dropdown" id="sidebar-profile-dropdown" role="menu" aria-label="Opciones de perfil">
-            <a href="/perfil" class="sidebar-profile-action" role="menuitem">
-                <i class="bi bi-person-gear" aria-hidden="true"></i> Mi Perfil
-            </a>
-            <% if (locals.cajaAbierta) { %>
-                <a href="/caja/cierre" class="sidebar-profile-action" role="menuitem">
-                    <i class="bi bi-lock-fill" aria-hidden="true"></i> Cerrar Caja
-                </a>
-            <% } else { %>
-                <a href="/caja/apertura" class="sidebar-profile-action" role="menuitem">
-                    <i class="bi bi-wallet2" aria-hidden="true"></i> Abrir Caja
-                </a>
-            <% } %>
             <a href="/logout" class="sidebar-profile-action logout-action" role="menuitem">
                 <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar Sesión
             </a>

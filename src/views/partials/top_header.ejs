@@ -40,13 +40,7 @@
                 </button>
             </div>
             <div class="header-profile-dropdown" id="header-profile-dropdown" role="menu" aria-label="Opciones de cuenta">
-                <div class="header-profile-dropdown-user d-sm-none">
-                    <%= typeof user !== 'undefined' && user ? user : 'Administrador' %>
-                </div>
-                <a href="/perfil" class="btn btn-sm w-100 text-start mb-1 header-profile-item" role="menuitem" title="Mi Perfil">
-                    <i class="bi bi-person-gear me-1" aria-hidden="true"></i> Mi Perfil
-                </a>
-                <a href="/logout" class="btn btn-sm text-danger w-100 text-start" role="menuitem" style="background-color: #F8EFF2; border: 1px solid #EEE4E1;" title="Cerrar Sesión">
+                <a href="/logout" class="btn btn-sm text-danger d-inline-flex align-items-center justify-content-center" role="menuitem" style="background-color: #F8EFF2; border: 1px solid #EEE4E1;" title="Cerrar Sesión">
                     <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i> Cerrar Sesión
                 </a>
             </div>
@@ -72,31 +66,10 @@
             .sidebar-avatar.header-profile-btn:hover { transform: scale(1.06); }
             .header-profile-dropdown {
                 display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 1060;
-                min-width: 170px;
                 background: #fff; border: 1px solid #EEE4E1; border-radius: 12px; padding: 8px;
                 box-shadow: 0 10px 30px rgba(0,0,0,0.15); white-space: nowrap;
             }
-            .header-profile-dropdown.show { display: block; }
-            .header-profile-dropdown-user {
-                font-size: 0.72rem;
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.8px;
-                color: var(--text-muted);
-                padding: 4px 8px 6px;
-                margin-bottom: 6px;
-                border-bottom: 1px solid #F3E8E5;
-            }
-            .header-profile-item {
-                color: var(--text-primary);
-                background-color: transparent;
-                border: 1px solid transparent;
-            }
-            .header-profile-item:hover {
-                background-color: #FBF7F5;
-                border-color: #EEE4E1;
-                color: var(--primary-dark);
-            }
+            .header-profile-dropdown.show { display: flex; flex-direction: column; }
         </style>
         <script>
             document.addEventListener('DOMContentLoaded', () => {
